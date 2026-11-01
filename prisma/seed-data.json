@@ -1,0 +1,664 @@
+{
+ "categories": [
+  {
+   "name": "Fresh",
+   "slug": "fresh",
+   "sortOrder": 0
+  },
+  {
+   "name": "Bakery",
+   "slug": "bakery",
+   "sortOrder": 1
+  },
+  {
+   "name": "Dairy",
+   "slug": "dairy",
+   "sortOrder": 2
+  },
+  {
+   "name": "Drinks",
+   "slug": "drinks",
+   "sortOrder": 3
+  },
+  {
+   "name": "Snacks",
+   "slug": "snacks",
+   "sortOrder": 4
+  },
+  {
+   "name": "Pantry",
+   "slug": "pantry",
+   "sortOrder": 5
+  },
+  {
+   "name": "Household",
+   "slug": "household",
+   "sortOrder": 6
+  }
+ ],
+ "products": [
+  {
+   "name": "Tomatoes",
+   "slug": "tomatoes",
+   "unit": "1 kg",
+   "price": 1080,
+   "comparePrice": 1200,
+   "stock": 76,
+   "category": "fresh",
+   "isOffer": true,
+   "tags": [
+    "fresh",
+    "offer"
+   ],
+   "description": "Tomatoes (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Red Onions",
+   "slug": "red-onions",
+   "unit": "1 kg",
+   "price": 1000,
+   "comparePrice": null,
+   "stock": 90,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Red Onions (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Irish Potatoes",
+   "slug": "irish-potatoes",
+   "unit": "2 kg",
+   "price": 1800,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Irish Potatoes (2 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Avocados",
+   "slug": "avocados",
+   "unit": "4 pcs",
+   "price": 2000,
+   "comparePrice": null,
+   "stock": 76,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Avocados (4 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Bananas",
+   "slug": "bananas",
+   "unit": "1 kg",
+   "price": 1100,
+   "comparePrice": null,
+   "stock": 69,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Bananas (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Carrots",
+   "slug": "carrots",
+   "unit": "1 kg",
+   "price": 1300,
+   "comparePrice": null,
+   "stock": 69,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Carrots (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Pineapple",
+   "slug": "pineapple",
+   "unit": "1 pc",
+   "price": 1500,
+   "comparePrice": null,
+   "stock": 83,
+   "category": "fresh",
+   "isOffer": false,
+   "tags": [
+    "fresh"
+   ],
+   "description": "Pineapple (1 pc) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Sliced White Bread",
+   "slug": "sliced-white-bread",
+   "unit": "600 g",
+   "price": 1350,
+   "comparePrice": 1500,
+   "stock": 66,
+   "category": "bakery",
+   "isOffer": true,
+   "tags": [
+    "bakery",
+    "offer"
+   ],
+   "description": "Sliced White Bread (600 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Wholemeal Loaf",
+   "slug": "wholemeal-loaf",
+   "unit": "600 g",
+   "price": 1900,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "bakery",
+   "isOffer": false,
+   "tags": [
+    "bakery"
+   ],
+   "description": "Wholemeal Loaf (600 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Butter Croissants",
+   "slug": "butter-croissants",
+   "unit": "4 pcs",
+   "price": 2800,
+   "comparePrice": null,
+   "stock": 59,
+   "category": "bakery",
+   "isOffer": false,
+   "tags": [
+    "bakery"
+   ],
+   "description": "Butter Croissants (4 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Chapati Pack",
+   "slug": "chapati-pack",
+   "unit": "6 pcs",
+   "price": 2400,
+   "comparePrice": null,
+   "stock": 24,
+   "category": "bakery",
+   "isOffer": false,
+   "tags": [
+    "bakery"
+   ],
+   "description": "Chapati Pack (6 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Cinnamon Rolls",
+   "slug": "cinnamon-rolls",
+   "unit": "4 pcs",
+   "price": 3200,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "bakery",
+   "isOffer": false,
+   "tags": [
+    "bakery"
+   ],
+   "description": "Cinnamon Rolls (4 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Mandazi",
+   "slug": "mandazi",
+   "unit": "10 pcs",
+   "price": 2000,
+   "comparePrice": null,
+   "stock": 69,
+   "category": "bakery",
+   "isOffer": false,
+   "tags": [
+    "bakery"
+   ],
+   "description": "Mandazi (10 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Fresh Whole Milk",
+   "slug": "fresh-whole-milk",
+   "unit": "1 L",
+   "price": 990,
+   "comparePrice": 1100,
+   "stock": 52,
+   "category": "dairy",
+   "isOffer": true,
+   "tags": [
+    "dairy",
+    "offer"
+   ],
+   "description": "Fresh Whole Milk (1 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Natural Yoghurt",
+   "slug": "natural-yoghurt",
+   "unit": "500 ml",
+   "price": 1800,
+   "comparePrice": null,
+   "stock": 45,
+   "category": "dairy",
+   "isOffer": false,
+   "tags": [
+    "dairy"
+   ],
+   "description": "Natural Yoghurt (500 ml) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Cheddar Cheese",
+   "slug": "cheddar-cheese",
+   "unit": "250 g",
+   "price": 4200,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "dairy",
+   "isOffer": false,
+   "tags": [
+    "dairy"
+   ],
+   "description": "Cheddar Cheese (250 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Salted Butter",
+   "slug": "salted-butter",
+   "unit": "250 g",
+   "price": 3600,
+   "comparePrice": null,
+   "stock": 31,
+   "category": "dairy",
+   "isOffer": false,
+   "tags": [
+    "dairy"
+   ],
+   "description": "Salted Butter (250 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Free-Range Eggs",
+   "slug": "free-range-eggs",
+   "unit": "12 pcs",
+   "price": 3800,
+   "comparePrice": null,
+   "stock": 45,
+   "category": "dairy",
+   "isOffer": false,
+   "tags": [
+    "dairy"
+   ],
+   "description": "Free-Range Eggs (12 pcs) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Mala Fermented Milk",
+   "slug": "mala-fermented-milk",
+   "unit": "500 ml",
+   "price": 900,
+   "comparePrice": null,
+   "stock": 73,
+   "category": "dairy",
+   "isOffer": false,
+   "tags": [
+    "dairy"
+   ],
+   "description": "Mala Fermented Milk (500 ml) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Mineral Water",
+   "slug": "mineral-water",
+   "unit": "1.5 L",
+   "price": 630,
+   "comparePrice": 700,
+   "stock": 31,
+   "category": "drinks",
+   "isOffer": true,
+   "tags": [
+    "drinks",
+    "offer"
+   ],
+   "description": "Mineral Water (1.5 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Orange Juice",
+   "slug": "orange-juice",
+   "unit": "1 L",
+   "price": 2600,
+   "comparePrice": null,
+   "stock": 24,
+   "category": "drinks",
+   "isOffer": false,
+   "tags": [
+    "drinks"
+   ],
+   "description": "Orange Juice (1 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Ginger Soda",
+   "slug": "ginger-soda",
+   "unit": "500 ml",
+   "price": 800,
+   "comparePrice": null,
+   "stock": 97,
+   "category": "drinks",
+   "isOffer": false,
+   "tags": [
+    "drinks"
+   ],
+   "description": "Ginger Soda (500 ml) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Rwandan Black Tea",
+   "slug": "rwandan-black-tea",
+   "unit": "100 bags",
+   "price": 3200,
+   "comparePrice": null,
+   "stock": 59,
+   "category": "drinks",
+   "isOffer": false,
+   "tags": [
+    "drinks"
+   ],
+   "description": "Rwandan Black Tea (100 bags) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Roasted Coffee Beans",
+   "slug": "roasted-coffee-beans",
+   "unit": "500 g",
+   "price": 8500,
+   "comparePrice": null,
+   "stock": 80,
+   "category": "drinks",
+   "isOffer": false,
+   "tags": [
+    "drinks"
+   ],
+   "description": "Roasted Coffee Beans (500 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Sparkling Apple Drink",
+   "slug": "sparkling-apple-drink",
+   "unit": "1 L",
+   "price": 2400,
+   "comparePrice": null,
+   "stock": 87,
+   "category": "drinks",
+   "isOffer": false,
+   "tags": [
+    "drinks"
+   ],
+   "description": "Sparkling Apple Drink (1 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Salted Peanuts",
+   "slug": "salted-peanuts",
+   "unit": "200 g",
+   "price": 1350,
+   "comparePrice": 1500,
+   "stock": 38,
+   "category": "snacks",
+   "isOffer": true,
+   "tags": [
+    "snacks",
+    "offer"
+   ],
+   "description": "Salted Peanuts (200 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Plantain Chips",
+   "slug": "plantain-chips",
+   "unit": "150 g",
+   "price": 1300,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "snacks",
+   "isOffer": false,
+   "tags": [
+    "snacks"
+   ],
+   "description": "Plantain Chips (150 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Dark Chocolate Bar",
+   "slug": "dark-chocolate-bar",
+   "unit": "100 g",
+   "price": 2800,
+   "comparePrice": null,
+   "stock": 66,
+   "category": "snacks",
+   "isOffer": false,
+   "tags": [
+    "snacks"
+   ],
+   "description": "Dark Chocolate Bar (100 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Butter Biscuits",
+   "slug": "butter-biscuits",
+   "unit": "300 g",
+   "price": 2200,
+   "comparePrice": null,
+   "stock": 45,
+   "category": "snacks",
+   "isOffer": false,
+   "tags": [
+    "snacks"
+   ],
+   "description": "Butter Biscuits (300 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Popcorn Classic",
+   "slug": "popcorn-classic",
+   "unit": "120 g",
+   "price": 1400,
+   "comparePrice": null,
+   "stock": 45,
+   "category": "snacks",
+   "isOffer": false,
+   "tags": [
+    "snacks"
+   ],
+   "description": "Popcorn Classic (120 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Mixed Dried Fruit",
+   "slug": "mixed-dried-fruit",
+   "unit": "250 g",
+   "price": 4500,
+   "comparePrice": null,
+   "stock": 59,
+   "category": "snacks",
+   "isOffer": false,
+   "tags": [
+    "snacks"
+   ],
+   "description": "Mixed Dried Fruit (250 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Long Grain Rice",
+   "slug": "long-grain-rice",
+   "unit": "5 kg",
+   "price": 8550,
+   "comparePrice": 9500,
+   "stock": 45,
+   "category": "pantry",
+   "isOffer": true,
+   "tags": [
+    "pantry",
+    "offer"
+   ],
+   "description": "Long Grain Rice (5 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Sunflower Oil",
+   "slug": "sunflower-oil",
+   "unit": "3 L",
+   "price": 9800,
+   "comparePrice": null,
+   "stock": 31,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "Sunflower Oil (3 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Maize Flour",
+   "slug": "maize-flour",
+   "unit": "2 kg",
+   "price": 2600,
+   "comparePrice": null,
+   "stock": 97,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "Maize Flour (2 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Red Kidney Beans",
+   "slug": "red-kidney-beans",
+   "unit": "1 kg",
+   "price": 1800,
+   "comparePrice": null,
+   "stock": 52,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "Red Kidney Beans (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Spaghetti",
+   "slug": "spaghetti",
+   "unit": "500 g",
+   "price": 1600,
+   "comparePrice": null,
+   "stock": 83,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "Spaghetti (500 g) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Iodised Salt",
+   "slug": "iodised-salt",
+   "unit": "1 kg",
+   "price": 600,
+   "comparePrice": null,
+   "stock": 24,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "Iodised Salt (1 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "White Sugar",
+   "slug": "white-sugar",
+   "unit": "2 kg",
+   "price": 3400,
+   "comparePrice": null,
+   "stock": 97,
+   "category": "pantry",
+   "isOffer": false,
+   "tags": [
+    "pantry"
+   ],
+   "description": "White Sugar (2 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Dish Soap",
+   "slug": "dish-soap",
+   "unit": "750 ml",
+   "price": 1980,
+   "comparePrice": 2200,
+   "stock": 83,
+   "category": "household",
+   "isOffer": true,
+   "tags": [
+    "household",
+    "offer"
+   ],
+   "description": "Dish Soap (750 ml) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Laundry Powder",
+   "slug": "laundry-powder",
+   "unit": "2 kg",
+   "price": 6500,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "household",
+   "isOffer": false,
+   "tags": [
+    "household"
+   ],
+   "description": "Laundry Powder (2 kg) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Toilet Tissue",
+   "slug": "toilet-tissue",
+   "unit": "10 rolls",
+   "price": 5500,
+   "comparePrice": null,
+   "stock": 31,
+   "category": "household",
+   "isOffer": false,
+   "tags": [
+    "household"
+   ],
+   "description": "Toilet Tissue (10 rolls) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Bleach",
+   "slug": "bleach",
+   "unit": "1 L",
+   "price": 1800,
+   "comparePrice": null,
+   "stock": 62,
+   "category": "household",
+   "isOffer": false,
+   "tags": [
+    "household"
+   ],
+   "description": "Bleach (1 L) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Kitchen Towels",
+   "slug": "kitchen-towels",
+   "unit": "2 rolls",
+   "price": 2400,
+   "comparePrice": null,
+   "stock": 38,
+   "category": "household",
+   "isOffer": false,
+   "tags": [
+    "household"
+   ],
+   "description": "Kitchen Towels (2 rolls) from NOVA Supermarket, fresh and fairly priced."
+  },
+  {
+   "name": "Bin Bags",
+   "slug": "bin-bags",
+   "unit": "30 pcs",
+   "price": 2600,
+   "comparePrice": null,
+   "stock": 76,
+   "category": "household",
+   "isOffer": false,
+   "tags": [
+    "household"
+   ],
+   "description": "Bin Bags (30 pcs) from NOVA Supermarket, fresh and fairly priced."
+  }
+ ]
+}
