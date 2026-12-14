@@ -1,31 +1,27 @@
-"use client";
-import { useState } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Plus } from "lucide-react";
-import { useCart } from "@/lib/cart-store";
-import { rwf } from "@/lib/format";
-import type { ProductCardData } from "@/lib/catalog";
-export default function ProductCard({ p, i = 0 }: { p: ProductCardData; i?: number }) {
-  const add = useCart((s) => s.add);
-  const [pops, setPops] = useState(0);
+import { Product, SITE, formatRWF } from "@/lib/site";
+import ProductImage from "./ProductImage";
+
+export default function ProductCard({ p }: { p: Product }) {
+  const msg = encodeURIComponent(`Hello NOVA, I would like to order: ${p.name} (${p.unit}).`);
   return (
-    <motion.li initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 110, damping: 16, delay: (i % 4) * 0.06 }} whileHover={{ y: -6 }}
-      className="group relative flex flex-col rounded-[1.75rem] bg-white p-3 shadow-card transition-shadow hover:shadow-[0_22px_44px_-16px_rgba(242,107,15,.45)]">
-      <Link href={`/product/${p.slug}`} className="block">
-        <div aria-hidden className="relative flex aspect-[4/3] items-center justify-center rounded-[1.25rem] bg-peach font-display text-6xl font-extrabold text-brand/70 transition-colors group-hover:bg-peach-deep">
-          {p.name[0]}{p.comparePrice && <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 font-body text-xs font-bold text-white">Offer</span>}</div>
-        <div className="px-2 pt-3"><p className="font-semibold leading-tight">{p.name}</p><p className="text-sm text-ink-muted">{p.unit}</p></div>
-      </Link>
-      <div className="mt-auto flex items-center justify-between px-2 pb-1 pt-4">
-        <div><span className="font-display text-lg font-extrabold">{rwf(p.price)}</span>{p.comparePrice && <s className="ml-2 text-xs text-ink-muted">{rwf(p.comparePrice)}</s>}</div>
-        {p.stock < 1 ? <span className="text-xs font-semibold text-ink-muted">Sold out</span> :
-          <motion.button whileTap={{ scale: 0.85, rotate: 90 }} aria-label={`Add ${p.name} to basket`}
-            onClick={() => { add({ id: p.id, slug: p.slug, name: p.name, unit: p.unit, price: p.price, stock: p.stock }); setPops((n) => n + 1); }}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-soft transition-colors hover:bg-night"><Plus aria-hidden /></motion.button>}
+    <article className="group flex flex-col overflow-hidden card rounded-3xl bg-white ring-1 ring-[#0b0b0b]/10 transition duration-300 hover:-translate-y-1 hover:ring-[#ff6a13]">
+      <div className="relative aspect-square overflow-hidden bg-[#f1f1ee]">
+        <ProductImage p={p} className="h-full w-full text-5xl transition duration-500 group-hover:scale-105" />
+        <span className="absolute bottom-3 left-3 -rotate-2 rounded-md bg-[#ff6a13] px-3 py-1 font-display text-base font-extrabold text-[#0b0b0b] shadow-md sm:text-lg">
+          {formatRWF(p.price)}
+        </span>
       </div>
-      {pops > 0 && <motion.span key={pops} aria-hidden initial={{ opacity: 1, y: 0, scale: 0.7 }} animate={{ opacity: 0, y: -52, scale: 1.3 }} transition={{ duration: 0.8 }}
-        className="pointer-events-none absolute bottom-14 right-4 rounded-full bg-night px-2 py-0.5 text-xs font-bold text-white">+1</motion.span>}
-    </motion.li>);
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <h3 className="font-display text-lg font-bold leading-tight text-[#111111] sm:text-xl">{p.name}</h3>
+        <p className="text-xs text-[#111111]/60 sm:text-sm">{p.unit} · {p.category}</p>
+        <a
+          href={`https://wa.me/${SITE.whatsapp}?text=${msg}`}
+          target="_blank" rel="noreferrer"
+          className="mt-3 rounded-full bg-[#0b0b0b] px-3 py-3 text-center text-xs font-semibold sm:mt-4 sm:px-4 sm:text-sm text-white transition hover:bg-[#ff6a13] hover:text-[#0b0b0b]"
+        >
+          <span className="sm:hidden">Order</span><span className="hidden sm:inline">Order on WhatsApp</span>
+        </a>
+      </div>
+    </article>
+  );
 }

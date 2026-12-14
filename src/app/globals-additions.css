@@ -1,0 +1,87 @@
+/* Paste at the END of your existing src/app/globals.css */
+.font-display { font-family: var(--font-display), system-ui, sans-serif; }
+.font-body { font-family: var(--font-body), system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+
+@keyframes tag-drop {
+  0% { opacity: 0; transform: translateY(-60px) rotate(var(--r, 0deg)); }
+  60% { opacity: 1; transform: translateY(8px) rotate(var(--r, 0deg)); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+}
+.tag-drop { animation: tag-drop .9s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-drop, .marquee { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* NEW: white patterns on black areas */
+.pattern-dots { background-image: radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+.pattern-stripes { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2px, transparent 2px 14px); }
+
+/* NEW (step 3): dark dots for orange areas + floating decoration */
+.pattern-dots-dark { background-image: radial-gradient(rgba(0,0,0,.16) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(6deg); } }
+.float { animation: float 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+/* NEW (step 4): animated hero logo */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-slow { transform-box: view-box; transform-origin: center; animation: spin 24s linear infinite; }
+.spin-rev { transform-box: view-box; transform-origin: center; animation: spin 16s linear infinite reverse; }
+@keyframes logo-pop { 0% { transform: scale(.5) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.logo-pop { animation: logo-pop 1s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.logo-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s .5s ease forwards; }
+@keyframes rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.letter { display: inline-block; animation: rise .7s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes glow { 0%,100% { opacity: .3; transform: scale(1); } 50% { opacity: .6; transform: scale(1.15); } }
+.logo-glow { animation: glow 4s ease-in-out infinite; }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.logo-line { transform-origin: center; animation: grow-x .8s 1.3s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow, .spin-rev, .logo-pop, .letter, .logo-glow, .logo-line { animation: none; }
+  .logo-draw { animation: none; stroke-dashoffset: 0; }
+}
+
+/* NEW (step 5): your real logo, rolling in */
+@keyframes cart-in { 0% { transform: translateX(-130%) rotate(-6deg); opacity: 0; } 60% { transform: translateX(3%) rotate(1deg); opacity: 1; } 100% { transform: translateX(0) rotate(0); opacity: 1; } }
+.cart-in { animation: cart-in 1.3s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.cart-bob { animation: bob 3.5s ease-in-out 1.4s infinite; }
+@keyframes shadow-pulse { 0%,100% { transform: scaleX(1); opacity: .7; } 50% { transform: scaleX(.85); opacity: .4; } }
+.cart-shadow { animation: shadow-pulse 3.5s ease-in-out 1.4s infinite; }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.road { transform-origin: left; animation: grow-x 1.2s .2s ease both; }
+@media (prefers-reduced-motion: reduce) { .cart-in, .cart-bob, .cart-shadow, .road { animation: none; } }
+
+/* NEW (step 6): orange hero like the reference */
+@keyframes fade-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fade-up .8s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-self { transform-box: fill-box; transform-origin: center; animation: spin 10s linear infinite; }
+@keyframes sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+.sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.item-bob { animation: bob 3.6s ease-in-out infinite; }
+.item-bob.d1 { animation-delay: 0s; } .item-bob.d2 { animation-delay: .6s; } .item-bob.d3 { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .fade-up, .spin-self, .sway, .item-bob { animation: none; } }
+
+/* NEW (step 7): extra hero animation for the circle and the bag */
+@keyframes ripple { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.16); opacity: 0; } }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 3.2s ease-out infinite; }
+.ripple.r2 { animation-delay: 1.6s; }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.breathe { transform-box: fill-box; transform-origin: center; animation: breathe 4s ease-in-out infinite; }
+@keyframes bag-drop { 0% { transform: translateY(-130px); opacity: 0; } 55% { transform: translateY(12px); opacity: 1; } 78% { transform: translateY(-5px); } 100% { transform: translateY(0); opacity: 1; } }
+.bag-drop { animation: bag-drop 1.1s .4s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes bag-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.bag-float { animation: bag-float 4.5s ease-in-out 1.6s infinite; }
+@keyframes hop { 0%,70%,100% { transform: translateY(0); } 80% { transform: translateY(-16px); } 90% { transform: translateY(0); } 95% { transform: translateY(-4px); } }
+.item-hop { animation: hop 5s ease-in-out infinite; }
+.item-hop.d1 { animation-delay: 2s; } .item-hop.d2 { animation-delay: 2.3s; } .item-hop.d3 { animation-delay: 2.6s; }
+@keyframes shadow-swell { 0%,100% { transform: scaleX(1); opacity: .55; } 50% { transform: scaleX(.85); opacity: .3; } }
+.bag-shadow { transform-box: fill-box; transform-origin: center; animation: shadow-swell 4.5s ease-in-out 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .ripple, .breathe, .bag-drop, .bag-float, .item-hop, .bag-shadow { animation: none; } }

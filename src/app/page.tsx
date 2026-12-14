@@ -1,58 +1,152 @@
 import Link from "next/link";
-import { Leaf, Truck, Store, HandCoins } from "lucide-react";
-import { db } from "@/lib/db";
-import { toCard } from "@/lib/catalog";
-import Hero from "@/components/Hero";
-import Countdown from "@/components/Countdown";
+import { PRODUCTS, SITE, formatRWF } from "@/lib/site";
+import OpenNow from "@/components/OpenNow";
+import Image from "next/image";
+import HeroIllustration from "@/components/HeroIllustration";
+import OrderBar from "@/components/OrderBar";
+import Icon from "@/components/Icons";
+import Marquee from "@/components/Marquee";
 import ProductCard from "@/components/ProductCard";
-export const revalidate = 300;
-const emoji: Record<string, string> = { fresh: "🥬", bakery: "🥐", dairy: "🧀", drinks: "🧃", snacks: "🍿", pantry: "🍚", household: "🧼" };
-const tile = "rounded-[2rem] p-7 transition hover:-translate-y-1";
-export default async function Home() {
-  const include = { category: true, images: { take: 1 } } as const;
-  const [cats, offers, featured] = await Promise.all([
-    db.category.findMany({ orderBy: { sortOrder: "asc" } }),
-    db.product.findMany({ where: { isOffer: true, deletedAt: null, isActive: true }, take: 4, include }),
-    db.product.findMany({ where: { isOffer: false, deletedAt: null, isActive: true }, take: 8, orderBy: { createdAt: "desc" }, include })]);
+import Stats from "@/components/Stats";
+import Section from "@/components/Section";
+import Steps from "@/components/Steps";
+import CTA from "@/components/CTA";
+import Reveal from "@/components/Reveal";
+import { BarChart, ChartCard, Donut } from "@/components/Charts";
+import { DAYS, SALES_SPLIT } from "@/lib/data";
+
+
+export default function Home() {
   return (
-    <main>
-      <Hero />
-      <section className="mx-auto max-w-6xl px-5 pt-16">
-        <div className="flex items-end justify-between gap-4"><h2 className="text-4xl font-extrabold tracking-tight">Shop by aisle</h2>
-          <Link href="/shop" className="rounded-full bg-white px-5 py-2 text-sm font-bold shadow-card transition hover:bg-brand hover:text-white">See everything</Link></div>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">{cats.map((c, i) => (
-          <li key={c.id}><Link href={`/shop?category=${c.slug}`} className={`group flex flex-col items-center gap-3 rounded-[1.75rem] p-5 text-center font-semibold transition hover:-translate-y-1 hover:shadow-card ${i % 2 ? "bg-peach-deep" : "bg-peach"}`}>
-            <span aria-hidden className="text-4xl transition-transform group-hover:rotate-12 group-hover:scale-125">{emoji[c.slug] ?? "🛒"}</span>{c.name}</Link></li>))}</ul>
-      </section>
-      <section id="offers" className="mx-3 mt-16 scroll-mt-24">
-        <div className="mx-auto max-w-6xl rounded-[2.5rem] bg-peach p-6 md:p-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div><h2 className="text-4xl font-extrabold tracking-tight">This week's offers</h2><p className="mt-1 text-ink-muted">New offers land every Monday.</p></div>
-            <Countdown /></div>
-          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">{offers.map((p, i) => <ProductCard key={p.id} p={toCard(p)} i={i} />)}</ul>
+    <>
+      <section className="aurora relative pb-20 pt-32 text-white">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+          <div className="imigongo absolute inset-0 [mask-image:radial-gradient(70%_70%_at_70%_40%,black,transparent)]" />
+          <span className="orb absolute -left-24 top-40 h-80 w-80 rounded-full bg-[#ff6a13]/30 blur-3xl" />
+          <span className="orb orb2 absolute -right-16 bottom-10 h-72 w-72 rounded-full bg-[#ffb347]/20 blur-3xl" />
+        </div>
+
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="text-center lg:text-left">
+            <div className="fade-up flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <span className="glass inline-flex items-center gap-2 rounded-full py-1.5 pl-2 pr-4 text-xs font-bold uppercase tracking-[0.18em]">
+                <Image src="/logo.png" alt="" width={1000} height={673} className="h-7 w-auto" />
+                Online grocery delivery
+              </span>
+              <OpenNow />
+            </div>
+            <h1 className="mt-7 font-display text-[clamp(2.6rem,7.4vw,5.4rem)] font-bold uppercase leading-[0.95]">
+              <span className="fade-up block" style={{ animationDelay: ".15s" }}>Fresh food.</span>
+              <span className="fade-up text-grad block" style={{ animationDelay: ".3s" }}>Fair prices.</span>
+              <span className="fade-up block" style={{ animationDelay: ".45s" }}>Fast to your door.</span>
+            </h1>
+            <p className="fade-up mx-auto mt-6 max-w-md text-lg text-white/80 lg:mx-0" style={{ animationDelay: ".6s" }}>
+              Fresh groceries at fair prices in RWF. Order on WhatsApp, pick up in store or get delivery anywhere in Kigali.
+            </p>
+            <div className="fade-up mt-8 flex flex-wrap justify-center gap-3 lg:justify-start" style={{ animationDelay: ".75s" }}>
+              <Link href="/products" className="btn-orange px-8 py-4">Order now</Link>
+              <Link href="/services" className="btn-glass px-8 py-4">How it works</Link>
+            </div>
+            <ul className="fade-up mt-8 flex flex-wrap justify-center gap-2.5 text-sm font-semibold lg:justify-start" style={{ animationDelay: ".9s" }}>
+              {[["truck", "Kigali delivery"], ["card", "Cash & mobile money"], ["leaf", "Fresh daily"]].map(([i, t]) => (
+                <li key={t} className="glass flex items-center gap-2 rounded-full px-4 py-2"><Icon name={i} className="h-4 w-4 text-[#ffb347]" />{t}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mx-auto mb-14 w-full max-w-md">
+            {[["rice", "left-0 top-6", "0s"], ["milk", "right-0 bottom-20", "1.5s"]].map(([id, pos, d]) => {
+              const p = PRODUCTS.find((x) => x.id === id)!;
+              return (
+                <div key={id} className={`glass chip-bob absolute ${pos} z-10 hidden rounded-2xl px-4 py-2.5 sm:block`} style={{ animationDelay: d }}>
+                  <p className="text-xs text-white/80">{p.name}</p>
+                  <p className="font-display text-base font-extrabold text-[#ffb347]">{formatRWF(p.price)}</p>
+                </div>
+              );
+            })}
+            <div className="mirror"><HeroIllustration /></div>
+          </div>
+        </div>
+
+        <div className="fade-up relative mx-auto mt-4 w-full max-w-3xl px-6" style={{ animationDelay: "1s" }}>
+          <OrderBar />
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-5 pt-16">
-        <h2 className="text-4xl font-extrabold tracking-tight">Fresh in the shop</h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">{featured.map((p, i) => <ProductCard key={p.id} p={toCard(p)} i={i} />)}</ul>
-      </section>
-      <section className="mx-auto max-w-6xl px-5 pt-16">
-        <h2 className="text-4xl font-extrabold tracking-tight">Why NOVA</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <div className={`${tile} relative overflow-hidden bg-brand text-white md:col-span-2 md:row-span-1`}>
-            <div aria-hidden className="absolute -right-10 -top-10 h-52 w-52 rounded-full bg-white/15" />
-            <Truck aria-hidden className="relative" size={30} />
-            <h3 className="relative mt-6 max-w-sm text-3xl font-extrabold leading-tight">Order by lunch, on your table by dinner.</h3>
-            <p className="relative mt-2 max-w-sm text-white/85">Pick a delivery slot that suits you, or collect from the shop for free.</p>
-            <Link href="/shop" className="relative mt-6 inline-block rounded-full bg-white px-6 py-3 font-bold text-brand-dark transition hover:bg-night hover:text-white">Start shopping</Link></div>
-          <div className={`${tile} bg-white shadow-card`}><span className="flex h-12 w-12 items-center justify-center rounded-full bg-peach-deep text-brand-dark"><Leaf aria-hidden /></span>
-            <h3 className="mt-5 text-xl font-bold">Fresh every day</h3><p className="mt-1 text-ink-muted">Fruit, vegetables and bread restocked each morning.</p></div>
-          <div className={`${tile} bg-white shadow-card`}><span className="flex h-12 w-12 items-center justify-center rounded-full bg-peach-deep text-brand-dark"><Store aria-hidden /></span>
-            <h3 className="mt-5 text-xl font-bold">Free store pickup</h3><p className="mt-1 text-ink-muted">Ready within the hour. Pay when you collect.</p></div>
-          <div className={`${tile} bg-night text-white md:col-span-2`}><HandCoins aria-hidden size={30} className="text-brand" />
-            <h3 className="mt-5 text-2xl font-bold">Fair prices, new deals every Monday</h3><p className="mt-1 max-w-md text-white/70">Weekly offers on the things your family actually buys.</p>
-            <Link href="/#offers" className="mt-5 inline-block rounded-full bg-white/10 px-5 py-2 font-bold transition hover:bg-brand">See this week's offers</Link></div>
+
+      <Marquee words={["Fresh", "Fair", "Fast", "Kigali", "Local"]} />
+
+
+      <div className="mt-12 px-6">
+        <Stats items={[
+          { n: PRODUCTS.length, s: "+", l: "everyday products" },
+          { n: 7, l: "days open every week" },
+          { n: 14, s: "h", l: "open each day" },
+          { n: 3, l: "Kigali districts delivered to" },
+        ]} />
+      </div>
+
+      <section className="mx-auto max-w-6xl px-6 pt-20">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-display text-4xl font-extrabold md:text-5xl">This week on our shelves</h2>
+          <Link href="/products" className="text-sm font-bold text-[#c2410c] underline-offset-4 hover:underline">See all products</Link>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {PRODUCTS.slice(0, 4).map((p) => <ProductCard key={p.id} p={p} />)}
         </div>
       </section>
-    </main>);
+
+      <Section eyebrow="How it works" title="Shopping at NOVA takes four easy steps"
+        desc="Whether you walk in or order from your phone, the flow is the same: simple, quick and clear.">
+        <Steps items={[
+          { t: "Choose", d: "Browse the shelves in store or the Products page online and see every price in RWF." },
+          { t: "Order", d: "Tap Order on WhatsApp or tell our team at the till what you need." },
+          { t: "We pack", d: "Our team picks the freshest items and checks each one before it is bagged." },
+          { t: "Pay and enjoy", d: "Pay with cash or mobile money in store, or when your delivery arrives." },
+        ]} />
+      </Section>
+
+      <Section dark eyebrow="How the business runs" title="A supermarket that runs on fresh stock and good timing"
+        desc="We plan our shelves around when you shop and what you buy most, so what you want is always in stock.">
+        <div className="grid gap-5 md:grid-cols-2">
+          <ChartCard title="Busiest days" note="Relative store traffic, Monday to Sunday"><BarChart data={DAYS} /></ChartCard>
+          <ChartCard title="What sells most" note="Share of sales by category"><Donut data={SALES_SPLIT} /></ChartCard>
+        </div>
+      </Section>
+
+      <section className="mx-auto mt-24 max-w-6xl px-6">
+        <div className="grid gap-4 md:grid-cols-4 md:auto-rows-[minmax(11rem,auto)]">
+          <Reveal className="md:col-span-2 md:row-span-2">
+            <div className="aurora imigongo shine flex h-full min-h-[22rem] flex-col justify-end rounded-[2rem] p-8 text-white">
+              <span className="mb-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#ff6a13] to-[#ff9a3c] text-[#0a0a0a]"><Icon name="leaf" className="h-7 w-7" /></span>
+              <h3 className="mt-8 font-display text-3xl font-extrabold md:text-4xl">Picked fresh daily</h3>
+              <p className="mt-2 max-w-sm text-white/80">Produce arrives every morning from local farms, so what you buy today was harvested close by.</p>
+            </div>
+          </Reveal>
+          <Reveal delay={100} className="md:col-span-2">
+            <div className="imigongo-orange shine h-full rounded-[2rem] bg-gradient-to-br from-[#ff6a13] to-[#ff9a3c] p-7 text-[#0a0a0a]">
+              <Icon name="tag" className="h-7 w-7" />
+              <h3 className="mt-4 font-display text-2xl font-extrabold">Prices you can see</h3>
+              <p className="mt-1 font-medium text-[#0a0a0a]/85">Every item shows its price in RWF before you order. No surprises at the till.</p>
+            </div>
+          </Reveal>
+          <Reveal delay={200}>
+            <div className="card h-full rounded-[2rem] bg-white p-6">
+              <Icon name="truck" className="h-7 w-7 text-[#c2410c]" />
+              <h3 className="mt-3 font-display text-xl font-extrabold">Order your way</h3>
+              <p className="mt-1 text-sm text-[#111111]/75">Walk in, message us on WhatsApp, or ask for delivery in Kigali.</p>
+            </div>
+          </Reveal>
+          <Reveal delay={300}>
+            <div className="glass-dark shine h-full rounded-[2rem] bg-[#0a0a0a] p-6 text-white">
+              <Icon name="clock" className="h-7 w-7 text-[#ffb347]" />
+              <h3 className="mt-3 font-display text-xl font-extrabold">Open every day</h3>
+              <p className="mt-1 text-sm text-white/80">{SITE.hours}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <CTA title="Hungry for fresh? Start your order." desc="Pick your items and send them on WhatsApp. We’ll confirm in minutes." href="/products" label="Browse products" />
+    </>
+  );
 }

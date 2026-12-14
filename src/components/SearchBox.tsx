@@ -14,5 +14,5 @@ export default function SearchBox() {
   }, [v]); // eslint-disable-line react-hooks/exhaustive-deps
   return (<><label htmlFor="shop-q" className="sr-only">Search products</label>
     <input id="shop-q" value={v} onChange={(e) => setV(e.target.value)} placeholder="Search products"
-      className="w-full rounded-full bg-peach px-5 py-3 outline-none focus-visible:ring-2 focus-visible:ring-brand" /></>);
+      className="w-full rounded-full bg-[#141414] text-white placeholder:text-white/50 ring-1 ring-white/20 px-5 py-3 outline-none focus-visible:ring-2 focus-visible:ring-[#ff6a13]" /></>);
 }

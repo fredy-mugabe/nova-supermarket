@@ -17,5 +17,5 @@ export default async function Checkout() {
       options.push({ value: `${s.id}|${date}`, label: `${i === 0 ? "Today" : DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${s.startTime} to ${s.endTime}` });
     }
   }
-  return (<main className="mx-auto max-w-5xl p-6"><h1 className="text-4xl font-extrabold">Checkout</h1><CheckoutForm slotOptions={options} /></main>);
+  return (<main className="mx-auto max-w-5xl p-6 pt-36"><h1 className="text-4xl font-extrabold text-white">Checkout</h1><CheckoutForm slotOptions={options} /></main>);
 }
