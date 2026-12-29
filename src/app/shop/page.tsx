@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function Shop({ searchParams }: { searchParams: Record<string, string | undefined> }) {
   const parsed = filterSchema.safeParse(searchParams);
   const f = parsed.success ? parsed.data : filterSchema.parse({});
-  const [{ items, total, pages }, cats] = await Promise.all([searchProducts(f), db.category.findMany({ orderBy: { sortOrder: "asc" } })]);
+  const [{ items, total, pages }, cats] = await Promise.all([searchProducts(f), db.category.findMany({ where: { products: { some: { deletedAt: null, isActive: true } } }, orderBy: { sortOrder: "asc" } })]);
   const link = (page: number) => { const n = new URLSearchParams(searchParams as Record<string, string>); n.set("page", String(page)); return `/shop?${n}`; };
   const field = "rounded-full bg-[#141414] text-white placeholder:text-white/40 ring-1 ring-white/20 px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-brand";
   return (

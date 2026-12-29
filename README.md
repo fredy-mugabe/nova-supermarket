@@ -14,6 +14,9 @@ Still to build: admin dashboard, order emails, Stripe/MoMo, Playwright tests. Ac
 
 Local Postgres instead: `docker compose up -d` (see comment in docker-compose.yml), then `npx prisma db push && npm run db:seed`.
 
+## Products
+Edit the products in `src/lib/site.ts`, then run `npm run db:products` to copy them into the shop database. Stock is never overwritten.
+
 ## Admin (planned)
 Admin will use a single password-protected login (built in the admin phase).
 

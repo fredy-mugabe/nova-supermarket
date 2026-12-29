@@ -32,7 +32,7 @@ export async function searchProducts(v: Filters) {
   const orderBy: Prisma.ProductOrderByWithRelationInput =
     v.sort === "price_asc" ? { price: "asc" } : v.sort === "price_desc" ? { price: "desc" } : { createdAt: "desc" };
   const [rows, total] = await Promise.all([
-    db.product.findMany({ where, orderBy, take: PAGE_SIZE, skip: (v.page - 1) * PAGE_SIZE, include: { category: true, images: { orderBy: { position: "asc" }, take: 1 } } }),
+    db.product.findMany({ where, orderBy: [orderBy, { id: "asc" }], take: PAGE_SIZE, skip: (v.page - 1) * PAGE_SIZE, include: { category: true, images: { orderBy: { position: "asc" }, take: 1 } } }),
     db.product.count({ where }),
   ]);
   return { items: rows.map(toCard), total, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };

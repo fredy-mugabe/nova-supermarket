@@ -22,7 +22,10 @@ export default async function ProductPage({ params }: { params: { slug: string }
     <main className="mx-auto max-w-6xl p-6 pt-36">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <div className="grid gap-10 md:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center rounded-3xl bg-[#141414] ring-1 ring-white/10 font-display text-9xl font-extrabold text-[#ff6a13]" aria-hidden>{p.name[0]}</div>
+        {p.images[0]
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={p.images[0].url} alt={p.name} className="aspect-square w-full rounded-3xl bg-white object-contain p-6" />
+          : <div className="flex aspect-square items-center justify-center rounded-3xl bg-[#141414] ring-1 ring-white/10 font-display text-9xl font-extrabold text-[#ff6a13]" aria-hidden>{p.name[0]}</div>}
         <div>
           <p className="text-sm font-semibold text-[#ff6a13]">{p.category.name}</p>
           <h1 className="mt-1 text-4xl font-extrabold text-white">{p.name}</h1>
