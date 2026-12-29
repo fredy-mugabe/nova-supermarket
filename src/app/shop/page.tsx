@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { db } from "@/lib/db";
 import { filterSchema, searchProducts } from "@/lib/catalog";
-import ProductCard from "@/components/ProductCard";
+import ShopCard from "@/components/ShopCard";
 import SearchBox from "@/components/SearchBox";
 export const metadata: Metadata = { title: "Shop" };
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export default async function Shop({ searchParams }: { searchParams: Record<stri
       <p className="mt-6 text-sm text-white/70">{total} products</p>
       {items.length === 0
         ? <p className="mt-8 text-white/80">No products match. <Link href="/shop" className="font-bold text-[#ff6a13] underline">Clear filters</Link></p>
-        : <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{items.map((p, idx) => <ProductCard key={p.id} p={p} i={idx} />)}</div>}
+        : <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{items.map((p) => <ShopCard key={p.id} p={p} />)}</div>}
       {pages > 1 && <nav aria-label="Pagination" className="mt-8 flex items-center justify-center gap-4 font-semibold">
         {f.page > 1 && <Link href={link(f.page - 1)}>Previous</Link>}<span>Page {f.page} of {pages}</span>
         {f.page < pages && <Link href={link(f.page + 1)}>Next</Link>}</nav>}

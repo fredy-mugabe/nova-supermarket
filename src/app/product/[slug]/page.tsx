@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 import { toCard } from "@/lib/catalog";
 import { rwf } from "@/lib/format";
 import AddToBasket from "@/components/AddToBasket";
-import ProductCard from "@/components/ProductCard";
+import ShopCard from "@/components/ShopCard";
 export const revalidate = 300;
 const get = (slug: string) => db.product.findFirst({ where: { slug, deletedAt: null, isActive: true }, include: { category: true, images: { orderBy: { position: "asc" } } } });
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -36,6 +36,6 @@ export default async function ProductPage({ params }: { params: { slug: string }
         </div>
       </div>
       {related.length > 0 && <><h2 className="mt-14 text-2xl font-bold text-white">You might also like</h2>
-        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">{related.map((r) => <ProductCard key={r.id} p={toCard(r)} />)}</div></>}
+        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">{related.map((r) => <ShopCard key={r.id} p={toCard(r)} />)}</div></>}
     </main>);
 }

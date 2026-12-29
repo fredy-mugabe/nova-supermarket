@@ -16,7 +16,7 @@
   "seed": "tsx prisma/seed.ts"
  },
  "dependencies": {
-  "@prisma/client": "^7.10.1",
+  "@prisma/client": "^6.19.3",
   "bcryptjs": "^2.4.3",
   "framer-motion": "^11.11.0",
   "lucide-react": "^0.453.0",
