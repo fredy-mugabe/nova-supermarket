@@ -17,7 +17,10 @@ export default function CheckoutForm({ slotOptions }: { slotOptions: { value: st
   const [f, setF] = useState({ name: "", phone: "", email: "", address: "", notes: "", slot: "" });
   const [quote, setQuote] = useState<Quote | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const d = useCart.getState().delivery; // chosen on the home page
+    setFulfilment(d.mode); setF((x) => ({ ...x, address: d.address })); setMounted(true);
+  }, []);
   useEffect(() => {
     if (!mounted || lines.length === 0) return;
     fetch("/api/cart/quote", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -32,7 +35,7 @@ export default function CheckoutForm({ slotOptions }: { slotOptions: { value: st
     if (r.ok) { clear(); setPromo(""); router.push(`/order/${j.id}`); } else { setError(j.error?.message ?? "Something went wrong."); setBusy(false); }
   }
   if (!mounted) return null;
-  if (lines.length === 0) return <p className="mt-6 text-white/80">Your basket is empty. <Link href="/shop" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p>;
+  if (lines.length === 0) return <p className="mt-6 text-white/80">Your basket is empty. <Link href="/products" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p>;
   const Choice = ({ v, title, sub }: { v: "DELIVERY" | "PICKUP"; title: string; sub: string }) => (
     <button type="button" aria-pressed={fulfilment === v} onClick={() => setFulfilment(v)}
       className={`flex-1 rounded-3xl p-4 text-left transition ${fulfilment === v ? "bg-brand text-white shadow-soft" : "bg-[#141414] ring-1 ring-white/15 text-white hover:bg-white/10"}`}>

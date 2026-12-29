@@ -9,7 +9,9 @@ import founder from "./founder.jpg";
 import Icon from "@/components/Icons";
 import { ChartCard, Donut } from "@/components/Charts";
 import { SOURCING } from "@/lib/data";
-import { PRODUCTS } from "@/lib/site";
+import { countProducts, getShelf } from "@/lib/shelf";
+
+export const dynamic = "force-dynamic";
 
 const day = [
   ["05:30", "Deliveries arrive", "Farm produce, milk and bread come in before the doors open."],
@@ -19,13 +21,14 @@ const day = [
   ["21:00", "Close and restock", "We count stock, remove anything past its best and plan tomorrow’s order."],
 ];
 
-export default function About() {
+export default async function About() {
+  const shelf = (await getShelf()) ?? [];
   return (
     <>
       <PageHero eyebrow="About us" title="A neighbourhood store with big ambitions." desc="NOVA started with a simple idea: good food should be easy to find and honest in price." />
 
       <div className="mt-12 px-6">
-        <Stats items={[{ n: PRODUCTS.length, s: "+", l: "products on the shelf" }, { n: 7, l: "days a week" }, { n: 14, s: "h", l: "open every day" }, { n: 3, l: "districts served" }]} />
+        <Stats items={[{ n: countProducts(shelf), l: "products on the shelf" }, { n: 7, l: "days a week" }, { n: 14, s: "h", l: "open every day" }, { n: 3, l: "districts served" }]} />
       </div>
 
       <Section eyebrow="Meet the founder" title="UMUTESI Cynthia" desc="Founder of NOVA Supermarket">

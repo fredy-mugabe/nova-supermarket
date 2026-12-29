@@ -15,18 +15,17 @@ export const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-export const formatRWF = (n: number) => `RWF ${n.toLocaleString("en-US")}`;
-
 export type Choice = { name: string; image?: string; unit?: string; price?: number };
 
 export type Product = {
   id: string; name: string; unit: string; price: number;
   category: string; emoji: string; image?: string; // put files in public/products/
-  // Optional choices, e.g. juice flavours. The customer picks one and it goes into the WhatsApp order.
+  // Optional choices, e.g. juice flavours. Each one becomes its own product in the database.
   // A choice can have its own photo, size and price. When two or more choices have photos, the card becomes a photo slider.
   options?: { label: string; values: Choice[] };
 };
 
+// The website reads products from the database. This list only fills it: after a change, run npm run db:products.
 // Prices in RWF. A choice with its own price (e.g. a bigger size) overrides the product price.
 export const PRODUCTS: Product[] = [
   { id: "rice", name: "Majura rice (from Tanzania)", unit: "25 kg", price: 50000, category: "Pantry", emoji: "🍚", image: "/products/rice.avif" },
@@ -82,4 +81,3 @@ export const PRODUCTS: Product[] = [
   ] } },
   { id: "soap", name: "Meru laundry soap", unit: "800 g", price: 3000, category: "Household", emoji: "🧼", image: "/products/soap.jpg" },
 ];
-export const CATEGORIES = ["All", ...Array.from(new Set(PRODUCTS.map((p) => p.category)))];

@@ -15,7 +15,11 @@ Still to build: admin dashboard, order emails, Stripe/MoMo, Playwright tests. Ac
 Local Postgres instead: `docker compose up -d` (see comment in docker-compose.yml), then `npx prisma db push && npm run db:seed`.
 
 ## Products
-Edit the products in `src/lib/site.ts`, then run `npm run db:products` to copy them into the shop database. Stock is never overwritten.
+Edit the products in `src/lib/site.ts`, then run `npm run db:products` to copy them into the shop database. Stock is never overwritten, but names, prices and photos are. The website shows only what is in the database.
+A name like `Inyange juice, Mango` becomes the choice "Mango" on the "Inyange juice" card. Changes appear after about a minute.
+
+## Orders and messages
+Orders are in the `Order` table and contact messages in `ContactMessage`. The order page has a button that sends the order to the shop on WhatsApp.
 
 ## Admin (planned)
 Admin will use a single password-protected login (built in the admin phase).

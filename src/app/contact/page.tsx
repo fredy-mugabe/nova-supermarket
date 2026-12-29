@@ -13,7 +13,7 @@ export const metadata = { title: "Contact · NOVA Supermarket" };
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Say hello." desc="Questions, orders or feedback: send us a message and we’ll reply on WhatsApp." />
+      <PageHero eyebrow="Contact" title="Say hello." desc="Questions or feedback? Send us a message and we’ll get back to you." />
 
       <div className="mx-auto grid max-w-6xl gap-10 px-6 pt-14 md:grid-cols-2">
         <ContactForm />
@@ -34,8 +34,8 @@ export default function Contact() {
       <Section dark eyebrow="What happens next" title="After you send your message">
         <Steps dark items={[
           { t: "We read it", d: "A team member reads your message within minutes during opening hours." },
-          { t: "We reply", d: "You get an answer, a price in RWF or a delivery time on WhatsApp." },
-          { t: "We deliver or you collect", d: "Pick up in store or we bring it to your door." },
+          { t: "We reply", d: "You get an answer by phone or WhatsApp." },
+          { t: "Ready to order?", d: "Fill your basket on the Products page and choose delivery or pickup." },
         ]} />
       </Section>
 

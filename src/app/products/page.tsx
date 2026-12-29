@@ -5,42 +5,40 @@ import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icons";
 import ProductsGrid from "@/components/ProductsGrid";
-import { ChartCard, Donut, LineChart } from "@/components/Charts";
-import { RICE } from "@/lib/data";
-import { PRODUCTS, formatRWF } from "@/lib/site";
+import { BarChart, ChartCard, Donut } from "@/components/Charts";
+import { categoryShare, countProducts, getShelf, getZones } from "@/lib/shelf";
 
 export const metadata = { title: "Products · NOVA Supermarket" };
 
-const palette = ["#ff6a13", "#0b0b0b", "#ff9a5c", "#6b6b6b", "#cfcfcf", "#ffb98a"];
+export const dynamic = "force-dynamic";
 
-export default function Products() {
-  const cats = Array.from(new Set(PRODUCTS.map((p) => p.category)));
-  const total = PRODUCTS.reduce((a, p) => a + p.price, 0);
-  const basket = cats.map((c, i) => ({
-    l: c, c: palette[i % palette.length],
-    v: Math.round((PRODUCTS.filter((p) => p.category === c).reduce((a, p) => a + p.price, 0) / total) * 100),
-  }));
+export default async function Products({ searchParams }: { searchParams: { q?: string | string[] } }) {
+  const [shelf, zones] = await Promise.all([getShelf(), getZones()]);
+  const search = typeof searchParams.q === "string" ? searchParams.q.slice(0, 80) : "";
   return (
     <>
-      <PageHero eyebrow="Products" title="Fresh on the shelf, priced in RWF." desc="Every item shows its price. Pick what you need and tap order, and we’ll confirm on WhatsApp." />
+      <PageHero eyebrow="Products" title="Fresh on the shelf, priced in RWF." desc="Every item shows its price. Add what you need to your basket and check out in a minute." />
 
-      <div className="mx-auto max-w-6xl px-6 pt-14"><ProductsGrid /></div>
+      <div className="mx-auto max-w-6xl px-6 pt-14">
+        {shelf ? <ProductsGrid key={search} products={shelf} search={search} />
+          : <p role="alert" className="py-16 text-center text-[#111111]/70">We can’t show our products right now. Please refresh the page in a minute, or call us.</p>}
+      </div>
 
-      <Section eyebrow="How to order" title="Three taps from shelf to door">
+      <Section eyebrow="How to order" title="Three steps from shelf to door">
         <Steps items={[
           { t: "Find it", d: "Use the category buttons or search to find your product." },
-          { t: "Tap order", d: "WhatsApp opens with your item already written for you." },
-          { t: "We confirm", d: "We reply with availability, your total in RWF and a time." },
+          { t: "Add to basket", d: "Pick your flavour or size and tap Add to basket. Your total adds up as you shop." },
+          { t: "Check out", d: "Choose delivery or pickup and a time, then pay with cash when you get it." },
         ]} />
       </Section>
 
-      <Section dark eyebrow="Know your prices" title="Prices we explain, not hide"
-        desc="Fresh produce prices move with the seasons. Here is how one everyday item changes, and what a basket with one of everything costs.">
+      {shelf && shelf.length > 0 && zones && zones.length > 0 && <Section dark eyebrow="Good to know" title="Prices we explain, not hide"
+        desc="What we stock today, and what delivery costs in your area.">
         <div className="grid gap-5 md:grid-cols-2">
-          <ChartCard title="Majura rice price watch" note="RWF per kg over eight weeks"><LineChart data={RICE.data} labels={RICE.labels} /></ChartCard>
-          <ChartCard title={`Sample basket: ${formatRWF(total)}`} note="One of every product, split by category"><Donut data={basket} /></ChartCard>
+          <ChartCard live title="Delivery fee by area" note="In RWF. Free above a set order total"><BarChart data={zones.map((z) => ({ l: z.name, v: z.fee }))} /></ChartCard>
+          <ChartCard live title={`${countProducts(shelf)} products in store`} note="Share of products by category"><Donut data={categoryShare(shelf)} /></ChartCard>
         </div>
-      </Section>
+      </Section>}
 
       <section className="mx-auto mt-20 grid max-w-6xl gap-5 px-6 md:grid-cols-3">
         {[["leaf", "Freshness check", "Produce and dairy are checked every morning and pulled if they are not at their best."],

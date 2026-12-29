@@ -1,7 +1,8 @@
 "use client";
 import { useInView } from "@/lib/useInView";
 
-export function ChartCard({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+// Charts with example numbers say "Sample data". Pass live when the numbers come from the database.
+export function ChartCard({ title, note, live = false, children }: { title: string; note: string; live?: boolean; children: React.ReactNode }) {
   return (
     <div className="card rounded-3xl bg-white p-6 text-[#111111] ring-1 ring-[#0b0b0b]/10">
       <div className="mb-5 flex items-start justify-between gap-3">
@@ -9,7 +10,7 @@ export function ChartCard({ title, note, children }: { title: string; note: stri
           <h3 className="font-display text-xl font-bold">{title}</h3>
           <p className="text-sm text-[#111111]/60">{note}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-[#0b0b0b] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#ff6a13]">Sample data</span>
+        {!live && <span className="shrink-0 rounded-full bg-[#0b0b0b] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#ff6a13]">Sample data</span>}
       </div>
       {children}
     </div>

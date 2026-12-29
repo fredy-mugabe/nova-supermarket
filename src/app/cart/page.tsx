@@ -24,7 +24,7 @@ export default function CartPage() {
   }, [mounted, lines, promo, zoneId]);
   if (!mounted) return <main className="mx-auto max-w-4xl p-6 pt-36"><h1 className="text-4xl font-extrabold text-white">Your basket</h1></main>;
   if (lines.length === 0) return (<main className="mx-auto max-w-4xl p-6 pt-36"><h1 className="text-4xl font-extrabold text-white">Your basket</h1>
-    <p className="mt-6 text-white/70">Your basket is empty. <Link href="/shop" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p></main>);
+    <p className="mt-6 text-white/70">Your basket is empty. <Link href="/products" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p></main>);
   return (
     <main className="mx-auto max-w-4xl p-6 pt-36">
       <h1 className="text-4xl font-extrabold text-white">Your basket</h1>

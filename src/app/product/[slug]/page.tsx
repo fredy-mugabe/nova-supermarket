@@ -5,7 +5,7 @@ import { toCard } from "@/lib/catalog";
 import { rwf } from "@/lib/format";
 import AddToBasket from "@/components/AddToBasket";
 import ShopCard from "@/components/ShopCard";
-export const revalidate = 300;
+export const revalidate = 60;
 const get = (slug: string) => db.product.findFirst({ where: { slug, deletedAt: null, isActive: true }, include: { category: true, images: { orderBy: { position: "asc" } } } });
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const p = await get(params.slug);

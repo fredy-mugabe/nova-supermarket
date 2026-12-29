@@ -5,8 +5,7 @@ import { useCart } from "@/lib/cart-store";
 import { rwf } from "@/lib/format";
 import type { ProductCardData } from "@/lib/catalog";
 
-// Card for database products: links to the product page and adds to the basket.
-// (ProductCard is the other one: it orders the products in site.ts on WhatsApp.)
+// Small card for one product, used under "You might also like". (ProductCard shows all flavours and sizes together.)
 export default function ShopCard({ p }: { p: ProductCardData }) {
   const add = useCart((s) => s.add);
   return (

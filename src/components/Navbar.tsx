@@ -54,7 +54,7 @@ export default function Navbar() {
           <BasketLink />
           {/* The wrapper hides the button on phones, because btn-orange sets its own display. */}
           <div className="hidden md:block">
-            <Link href="/shop" className="rounded-full btn-orange px-5 py-2 text-sm">Shop now</Link>
+            <Link href="/products" className="rounded-full btn-orange px-5 py-2 text-sm">Shop now</Link>
           </div>
 
           <button
@@ -85,7 +85,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pb-3 pt-1">
-              <Link href="/shop" className="btn-orange block rounded-2xl px-4 py-3">Shop now</Link>
+              <Link href="/products" className="btn-orange block rounded-2xl px-4 py-3">Shop now</Link>
             </li>
           </ul>
         </div>

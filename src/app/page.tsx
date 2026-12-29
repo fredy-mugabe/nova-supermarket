@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { PRODUCTS, SITE, formatRWF } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { rwf } from "@/lib/format";
+import { categoryShare, countProducts, getShelf } from "@/lib/shelf";
 import OpenNow from "@/components/OpenNow";
 import Image from "next/image";
 import HeroIllustration from "@/components/HeroIllustration";
@@ -13,10 +15,15 @@ import Steps from "@/components/Steps";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import { BarChart, ChartCard, Donut } from "@/components/Charts";
-import { DAYS, SALES_SPLIT } from "@/lib/data";
+import { DAYS } from "@/lib/data";
 
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  const shelf = (await getShelf()) ?? [];
+  // One product from each category, then fill up to four.
+  const firsts = shelf.filter((p, i) => shelf.findIndex((x) => x.category === p.category) === i);
+  const featured = [...firsts, ...shelf.filter((p) => !firsts.includes(p))].slice(0, 4);
   return (
     <>
       <section className="aurora relative pb-20 pt-32 text-white">
@@ -41,7 +48,7 @@ export default function Home() {
               <span className="fade-up block" style={{ animationDelay: ".45s" }}>Fast to your door.</span>
             </h1>
             <p className="fade-up mx-auto mt-6 max-w-md text-lg text-white/80 lg:mx-0" style={{ animationDelay: ".6s" }}>
-              Fresh groceries at fair prices in RWF. Order on WhatsApp, pick up in store or get delivery anywhere in Kigali.
+              Fresh groceries at fair prices in RWF. Order online, pick up in store or get delivery anywhere in Kigali.
             </p>
             <div className="fade-up mt-8 flex flex-wrap justify-center gap-3 lg:justify-start" style={{ animationDelay: ".75s" }}>
               <Link href="/products" className="btn-orange px-8 py-4">Order now</Link>
@@ -55,12 +62,12 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto mb-14 w-full max-w-md">
-            {[["rice", "left-0 top-6", "0s"], ["milk", "right-0 bottom-20", "1.5s"]].map(([id, pos, d]) => {
-              const p = PRODUCTS.find((x) => x.id === id)!;
-              return (
-                <div key={id} className={`glass chip-bob absolute ${pos} z-10 hidden rounded-2xl px-4 py-2.5 sm:block`} style={{ animationDelay: d }}>
+            {[["left-0 top-6", "0s"], ["right-0 bottom-20", "1.5s"]].map(([pos, d], i) => {
+              const p = featured[i];
+              return p && (
+                <div key={pos} className={`glass chip-bob absolute ${pos} z-10 hidden rounded-2xl px-4 py-2.5 sm:block`} style={{ animationDelay: d }}>
                   <p className="text-xs text-white/80">{p.name}</p>
-                  <p className="font-display text-base font-extrabold text-[#ffb347]">{formatRWF(p.price)}</p>
+                  <p className="font-display text-base font-extrabold text-[#ffb347]">{rwf(p.variants[0].price)}</p>
                 </div>
               );
             })}
@@ -78,38 +85,38 @@ export default function Home() {
 
       <div className="mt-12 px-6">
         <Stats items={[
-          { n: PRODUCTS.length, s: "+", l: "everyday products" },
+          { n: countProducts(shelf), l: "everyday products" },
           { n: 7, l: "days open every week" },
           { n: 14, s: "h", l: "open each day" },
           { n: 3, l: "Kigali districts delivered to" },
         ]} />
       </div>
 
-      <section className="mx-auto max-w-6xl px-6 pt-20">
+      {featured.length > 0 && <section className="mx-auto max-w-6xl px-6 pt-20">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">This week on our shelves</h2>
           <Link href="/products" className="text-sm font-bold text-[#c2410c] underline-offset-4 hover:underline">See all products</Link>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {PRODUCTS.slice(0, 4).map((p) => <ProductCard key={p.id} p={p} />)}
+          {featured.map((p) => <ProductCard key={p.variants[0].id} p={p} />)}
         </div>
-      </section>
+      </section>}
 
       <Section eyebrow="How it works" title="Shopping at NOVA takes four easy steps"
         desc="Whether you walk in or order from your phone, the flow is the same: simple, quick and clear.">
         <Steps items={[
           { t: "Choose", d: "Browse the shelves in store or the Products page online and see every price in RWF." },
-          { t: "Order", d: "Tap Order on WhatsApp or tell our team at the till what you need." },
+          { t: "Order", d: "Add products to your basket and check out, or tell our team at the till what you need." },
           { t: "We pack", d: "Our team picks the freshest items and checks each one before it is bagged." },
           { t: "Pay and enjoy", d: "Pay with cash or mobile money in store, or when your delivery arrives." },
         ]} />
       </Section>
 
       <Section dark eyebrow="How the business runs" title="A supermarket that runs on fresh stock and good timing"
-        desc="We plan our shelves around when you shop and what you buy most, so what you want is always in stock.">
+        desc="We plan our shelves around when you shop and what you buy most, so what you want is on the shelf.">
         <div className="grid gap-5 md:grid-cols-2">
           <ChartCard title="Busiest days" note="Relative store traffic, Monday to Sunday"><BarChart data={DAYS} /></ChartCard>
-          <ChartCard title="What sells most" note="Share of sales by category"><Donut data={SALES_SPLIT} /></ChartCard>
+          {shelf.length > 0 && <ChartCard live title="What we stock" note="Share of products by category"><Donut data={categoryShare(shelf)} /></ChartCard>}
         </div>
       </Section>
 
@@ -133,7 +140,7 @@ export default function Home() {
             <div className="card h-full rounded-[2rem] bg-white p-6">
               <Icon name="truck" className="h-7 w-7 text-[#c2410c]" />
               <h3 className="mt-3 font-display text-xl font-extrabold">Order your way</h3>
-              <p className="mt-1 text-sm text-[#111111]/75">Walk in, message us on WhatsApp, or ask for delivery in Kigali.</p>
+              <p className="mt-1 text-sm text-[#111111]/75">Walk in, collect your online order, or get delivery in Kigali.</p>
             </div>
           </Reveal>
           <Reveal delay={300}>
@@ -146,7 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTA title="Hungry for fresh? Start your order." desc="Pick your items and send them on WhatsApp. We’ll confirm in minutes." href="/products" label="Browse products" />
+      <CTA title="Hungry for fresh? Start your order." desc="Fill your basket, choose a time, and pay when you get it." href="/products" label="Browse products" />
     </>
   );
 }
