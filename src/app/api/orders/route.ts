@@ -25,22 +25,28 @@ export async function POST(req: Request) {
   const q = await buildQuote(b);
   if (q.lines.length === 0) return err("EMPTY", "Your basket is empty.", 400);
   if (q.adjusted) return err("STOCK", "Some items changed or ran out. Please review your basket.", 409);
+  // How many of each product this order takes.
+  const need = new Map<string, number>();
+  for (const l of q.lines) need.set(l.productId, (need.get(l.productId) ?? 0) + l.quantity);
   try {
     const order = await db.$transaction(async (tx) => {
-      for (const l of q.lines) {
-        const r = await tx.product.updateMany({ where: { id: l.productId, stock: { gte: l.quantity } }, data: { stock: { decrement: l.quantity } } });
-        if (r.count !== 1) throw new StockError(`${l.name} just ran out of stock.`);
-        const { stock } = await tx.product.findUniqueOrThrow({ where: { id: l.productId }, select: { stock: true } });
-        await tx.inventoryLog.create({ data: { productId: l.productId, delta: -l.quantity, stockAfter: stock, reason: "Order placed" } });
-      }
+      // All products are handled together, so a big basket needs no more database trips than a small one.
+      // Lock the products first (always in the same order), so two customers can't buy the same last item.
+      const rows = await tx.$queryRaw<{ id: string; stock: number }[]>`SELECT id, stock FROM "Product" WHERE id = ANY(${[...need.keys()]}::text[]) ORDER BY id FOR UPDATE`;
+      const stockOf = new Map(rows.map((r) => [r.id, r.stock]));
+      const short = q.lines.find((l) => (stockOf.get(l.productId) ?? 0) < need.get(l.productId)!);
+      if (short) throw new StockError(`${short.name} just ran out of stock.`);
+      await tx.$executeRaw`UPDATE "Product" p SET stock = p.stock - n.qty, "updatedAt" = now() AT TIME ZONE 'utc'
+        FROM unnest(${[...need.keys()]}::text[], ${[...need.values()]}::int[]) AS n(id, qty) WHERE p.id = n.id`;
+      await tx.inventoryLog.createMany({ data: [...need].map(([productId, qty]) => ({ productId, delta: -qty, stockAfter: stockOf.get(productId)! - qty, reason: "Order placed" })) });
       if (q.promoId) await tx.promoCode.update({ where: { id: q.promoId }, data: { used: { increment: 1 } } });
       return tx.order.create({ data: {
         fulfilment: b.fulfilment, zoneId: q.zoneId, slotId: slot.id, slotDate, promoCodeId: q.promoId,
         subtotal: q.totals.subtotal, discount: q.totals.discount, deliveryFee: q.totals.deliveryFee, total: q.totals.total,
         guestName: b.name, guestPhone: b.phone, guestEmail: b.email || null, deliveryAddress: b.fulfilment === "DELIVERY" ? b.address : null, notes: b.notes || null,
-        items: { create: q.lines.map((l) => ({ productId: l.productId, name: l.name, unitPrice: l.price, quantity: l.quantity, lineTotal: l.lineTotal })) },
+        items: { createMany: { data: q.lines.map((l) => ({ productId: l.productId, name: l.name, unitPrice: l.price, quantity: l.quantity, lineTotal: l.lineTotal })) } },
         payments: { create: { method: "COD", amount: q.totals.total } } } });
-    });
+    }, { timeout: 15_000, maxWait: 10_000 }); // the default of 5 seconds is tight on a slow connection
     return NextResponse.json({ id: order.id, orderNumber: order.orderNumber }, { status: 201 });
   } catch (e) {
     if (e instanceof StockError) return err("STOCK", e.message, 409);
