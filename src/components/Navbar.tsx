@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
+import BasketLink from "./BasketLink";
 
 export default function Navbar() {
   const path = usePathname();
@@ -24,7 +25,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-[max(1rem,env(safe-area-inset-top))]">
       <nav
         aria-label="Main"
-        className={`glass-dark w-full max-w-5xl rounded-full text-white transition-all duration-500 ${
+        className={`glass-dark w-full max-w-5xl text-white transition-all duration-500 ${open ? "rounded-[2rem]" : "rounded-full"} ${
           scrolled ? "py-1.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,.6)]" : "py-3"
         }`}
       >
@@ -49,9 +50,12 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <Link href="/products" className="hidden rounded-full btn-orange px-5 py-2 text-sm md:block">
-            Shop now
-          </Link>
+          <div className="flex items-center gap-1">
+          <BasketLink />
+          {/* The wrapper hides the button on phones, because btn-orange sets its own display. */}
+          <div className="hidden md:block">
+            <Link href="/shop" className="rounded-full btn-orange px-5 py-2 text-sm">Shop now</Link>
+          </div>
 
           <button
             onClick={() => setOpen((v) => !v)}
@@ -65,6 +69,7 @@ export default function Navbar() {
               <span className={`absolute left-0 h-0.5 w-5 bg-white transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
             </span>
           </button>
+          </div>
         </div>
 
         <div className={`grid transition-all duration-500 md:hidden ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
@@ -80,7 +85,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pb-3 pt-1">
-              <Link href="/products" className="btn-orange block rounded-2xl px-4 py-3">Shop now</Link>
+              <Link href="/shop" className="btn-orange block rounded-2xl px-4 py-3">Shop now</Link>
             </li>
           </ul>
         </div>

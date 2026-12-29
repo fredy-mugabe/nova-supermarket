@@ -24,13 +24,13 @@ export default function CartPage() {
   }, [mounted, lines, promo, zoneId]);
   if (!mounted) return <main className="mx-auto max-w-4xl p-6 pt-36"><h1 className="text-4xl font-extrabold text-white">Your basket</h1></main>;
   if (lines.length === 0) return (<main className="mx-auto max-w-4xl p-6 pt-36"><h1 className="text-4xl font-extrabold text-white">Your basket</h1>
-    <p className="mt-6 text-white/70">Your basket is empty. <Link href="/products" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p></main>);
+    <p className="mt-6 text-white/70">Your basket is empty. <Link href="/shop" className="font-bold text-[#ff6a13] underline">Start shopping</Link></p></main>);
   return (
     <main className="mx-auto max-w-4xl p-6 pt-36">
       <h1 className="text-4xl font-extrabold text-white">Your basket</h1>
       <ul className="mt-6 divide-y divide-white/10">{lines.map((l) => (
         <li key={l.id} className="flex flex-wrap items-center gap-4 py-4">
-          <div className="min-w-0 flex-1"><Link href={`/product/${l.slug}`} className="font-semibold text-white hover:text-[#ff6a13]">{l.name}</Link><p className="text-sm text-white/70">{l.unit}</p></div>
+          <div className="w-full min-w-0 sm:w-auto sm:flex-1"><Link href={`/product/${l.slug}`} className="font-semibold text-white hover:text-[#ff6a13]">{l.name}</Link><p className="text-sm text-white/70">{l.unit}</p></div>
           <div className="flex items-center rounded-full bg-[#141414] ring-1 ring-white/15 text-white" role="group" aria-label={`Quantity for ${l.name}`}>
             <button aria-label="Decrease" onClick={() => setQty(l.id, l.quantity - 1)} className="h-10 w-10 font-bold">−</button>
             <output className="w-8 text-center font-bold">{l.quantity}</output>

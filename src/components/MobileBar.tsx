@@ -12,7 +12,7 @@ export default function MobileBar() {
       <div className="mx-auto flex max-w-md items-stretch">
         <a href={tel} className={item}><Icon name="phone" className="h-5 w-5" />Call</a>
         <a href={wa} target="_blank" rel="noreferrer" className={`${item} text-[#ff6a13]`}><Icon name="chat" className="h-5 w-5" />WhatsApp</a>
-        <Link href="/products" className={item}><Icon name="cart" className="h-5 w-5" />Shop</Link>
+        <Link href="/shop" className={item}><Icon name="cart" className="h-5 w-5" />Shop</Link>
         <Link href="/contact" className={item}><Icon name="pin" className="h-5 w-5" />Visit</Link>
       </div>
     </nav>

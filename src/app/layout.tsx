@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import ScrollProgress from "@/components/ScrollProgress";
+import Providers from "@/components/Providers";
 
 const display = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 const body = Outfit({ subsets: ["latin"], variable: "--font-body" });
@@ -23,11 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="overflow-x-hidden bg-[#fafaf8] font-body text-[#111111] antialiased">
-        <ScrollProgress />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <MobileBar />
+        <Providers>
+          <ScrollProgress />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <MobileBar />
+        </Providers>
       </body>
     </html>
   );
