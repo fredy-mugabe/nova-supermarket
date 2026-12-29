@@ -13,6 +13,6 @@ export default function ProductImage({ p, className = "" }: { p: Product; classN
     );
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={p.image} alt={p.name} loading="lazy" onError={() => setBroken(true)} className={`object-cover ${className}`} />
+    <img src={p.image} alt={p.name} loading="lazy" onError={() => setBroken(true)} className={`bg-white object-contain p-2 ${className}`} />
   );
 }

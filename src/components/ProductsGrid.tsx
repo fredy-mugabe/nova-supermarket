@@ -7,7 +7,9 @@ export default function ProductsGrid() {
   const [cat, setCat] = useState("All");
   const [q, setQ] = useState("");
   const list = useMemo(
-    () => PRODUCTS.filter((p) => (cat === "All" || p.category === cat) && p.name.toLowerCase().includes(q.toLowerCase())),
+    // Search also looks at the choices, so typing "mango" finds Inyange juice.
+    () => PRODUCTS.filter((p) => (cat === "All" || p.category === cat) &&
+      [p.name, ...(p.options?.values ?? []).map((c) => c.name)].join(" ").toLowerCase().includes(q.toLowerCase())),
     [cat, q]
   );
   return (

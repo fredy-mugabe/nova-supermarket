@@ -67,48 +67,6 @@
    "description": "Red Onions (1 kg) from NOVA Supermarket, fresh and fairly priced."
   },
   {
-   "name": "Irish Potatoes",
-   "slug": "irish-potatoes",
-   "unit": "2 kg",
-   "price": 1800,
-   "comparePrice": null,
-   "stock": 38,
-   "category": "fresh",
-   "isOffer": false,
-   "tags": [
-    "fresh"
-   ],
-   "description": "Irish Potatoes (2 kg) from NOVA Supermarket, fresh and fairly priced."
-  },
-  {
-   "name": "Avocados",
-   "slug": "avocados",
-   "unit": "4 pcs",
-   "price": 2000,
-   "comparePrice": null,
-   "stock": 76,
-   "category": "fresh",
-   "isOffer": false,
-   "tags": [
-    "fresh"
-   ],
-   "description": "Avocados (4 pcs) from NOVA Supermarket, fresh and fairly priced."
-  },
-  {
-   "name": "Bananas",
-   "slug": "bananas",
-   "unit": "1 kg",
-   "price": 1100,
-   "comparePrice": null,
-   "stock": 69,
-   "category": "fresh",
-   "isOffer": false,
-   "tags": [
-    "fresh"
-   ],
-   "description": "Bananas (1 kg) from NOVA Supermarket, fresh and fairly priced."
-  },
-  {
    "name": "Carrots",
    "slug": "carrots",
    "unit": "1 kg",
@@ -277,20 +235,6 @@
     "dairy"
    ],
    "description": "Salted Butter (250 g) from NOVA Supermarket, fresh and fairly priced."
-  },
-  {
-   "name": "Free-Range Eggs",
-   "slug": "free-range-eggs",
-   "unit": "12 pcs",
-   "price": 3800,
-   "comparePrice": null,
-   "stock": 45,
-   "category": "dairy",
-   "isOffer": false,
-   "tags": [
-    "dairy"
-   ],
-   "description": "Free-Range Eggs (12 pcs) from NOVA Supermarket, fresh and fairly priced."
   },
   {
    "name": "Mala Fermented Milk",
@@ -504,20 +448,6 @@
     "pantry"
    ],
    "description": "Sunflower Oil (3 L) from NOVA Supermarket, fresh and fairly priced."
-  },
-  {
-   "name": "Maize Flour",
-   "slug": "maize-flour",
-   "unit": "2 kg",
-   "price": 2600,
-   "comparePrice": null,
-   "stock": 97,
-   "category": "pantry",
-   "isOffer": false,
-   "tags": [
-    "pantry"
-   ],
-   "description": "Maize Flour (2 kg) from NOVA Supermarket, fresh and fairly priced."
   },
   {
    "name": "Red Kidney Beans",

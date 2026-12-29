@@ -20,6 +20,9 @@ const ART: Record<string, ReactNode> = {
   soap: <><rect x="20" y="42" width="60" height="34" rx="9" fill={W} /><rect x="20" y="42" width="60" height="9" rx="4.500" fill="#e2e2dc" /><rect x="30" y="52" width="40" height="17" rx="5" fill="none" stroke={O} strokeWidth="3" />{[[74, 28, 7], [63, 19, 4.500], [85, 38, 3.500]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="none" stroke={W} strokeWidth="2" />)}</>,
 };
 
+// Products (or flavours) without photos yet borrow a matching drawing.
+ART.fruitville = ART.juice;
+
 export default function ProductArt({ id, className = "" }: { id: string; className?: string }) {
   const art = ART[id];
   if (!art) return <Icon name="cart" className={`text-[#ff6a13] ${className}`} />;
